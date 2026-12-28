@@ -1,0 +1,80 @@
+name: Publish personal site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions: {}
+concurrency:
+  group: personal-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      publish: ${{ steps.reader.outputs.publish }}
+      revision: ${{ steps.reader.outputs.revision }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the public reader edition
+        id: reader
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --single-branch --branch main --no-checkout https://github.com/sinscaptain/uncalculated-risks.git source
+          revision=$(git -C source rev-parse HEAD:index.html)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == schedule && -f .reader-version && "$(cat .reader-version)" == "$revision" ]]; then
+            exit 0
+          fi
+          mkdir -p public/games
+          cp index.html robots.txt public/
+          git -C source show HEAD:index.html > public/games/index.html
+          grep -Fqi '<title>Uncalculated Risks' public/games/index.html
+          grep -Fqi '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">' public/games/index.html
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - if: steps.reader.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  remember:
+    name: Record the successfully published reader version
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - env:
+          READER: ${{ needs.build.outputs.revision }}
+        run: |
+          set -euo pipefail
+          [[ "$READER" =~ ^[0-9a-f]{40}$ ]]
+          echo "$READER" > .reader-version
+          git add .reader-version
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Record deployed reader ${READER:0:10}"
+          git push origin HEAD:main
