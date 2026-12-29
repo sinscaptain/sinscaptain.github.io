@@ -1,0 +1,1 @@
+Only add finished, publicly approved JSON essays here. Keep the exported filename and id together. A separate file per published piece keeps writing independent of the weekly statistics refresh. Never commit a draft, credentials or an unfiltered reader.

@@ -1,0 +1,214 @@
+/* A journal on top of the reader's existing type and colour palette. */
+:root{--paper:#faf7ed;--j-rule:#b8c2b9;--j-green:#006e66;--j-brass:#ad762d}
+body:not(.inside) header{background:var(--ink)}
+.cover{max-width:none;background:#fff6e6}
+.cover picture{max-width:990px;margin:auto}
+.cover img{width:100%;height:auto;aspect-ratio:3/1;object-fit:contain}
+#nav,#subnav{display:flex;align-items:center;justify-content:space-evenly;gap:0;margin:auto}
+#nav{max-width:1060px}
+#nav a,#subnav a{font-weight:700;color:white;display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:50px;padding:0 12px;position:relative;font-size:1rem}
+#nav a[aria-current],#nav a:hover{color:var(--foam)}
+#nav a[aria-current]:after,#subnav a[aria-current]:after{content:"";position:absolute;bottom:0;height:3px;left:10px;right:10px;background:currentColor}
+#subnav{background:#e4eee7;justify-content:center;gap:1.25rem;flex-wrap:wrap}
+#subnav a{color:var(--ink);font-size:.94rem;min-height:44px}
+#subnav a[aria-current],#subnav a:hover{color:var(--j-green)}
+#subnav a:focus-visible{outline-color:var(--j-green)}
+.j-front,.j-about,.j-directory,.j-reading,.j-desk{overflow-wrap:anywhere}
+.j-front,.j-about{max-width:1060px;margin:auto}
+.j-front .k,.j-about .k,.j-directory .k,.j-reading .k,.j-desk .k{color:var(--j-green);font-size:.79rem;letter-spacing:.115em}
+.fleck{color:var(--j-brass);padding:0 .45em}
+.j-front h2,.j-directory h2,.j-reading h2{margin-bottom:0}
+.j-front h2 a,.j-directory h2 a,.j-reading h2 a{color:var(--ink);text-decoration:none}
+:is(.j-front,.j-directory,.j-reading) h2 a:hover,.j-more:hover,.j-ledger a:hover{text-decoration:underline;color:var(--j-green)}
+.j-more{font:700 .98rem 'DM Sans',sans-serif;display:inline-block;text-decoration:none;color:var(--j-green);padding:6px 0}
+.j-welcome,.j-columns,.j-lead,.j-about{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);column-gap:clamp(32px,5vw,78px)}
+.j-welcome{align-items:center;padding:4px 0 clamp(1.6rem,3vw,2.7rem)}
+.j-welcome h1,.j-about h1{font-size:clamp(2.6rem,4.3vw,4rem);line-height:1.08;margin:.2em 0 .18em;letter-spacing:-.035em}
+.j-welcome p,.j-deck{font:1.22rem/1.54 Georgia,serif;margin-bottom:.62em}
+.j-photo,.j-about figure{display:block;position:relative;margin:0}
+.j-photo{padding:7px;background:#fffefa;border:1px solid #cec8b8;transform:rotate(1.8deg);box-shadow:0 3px 6px #191b1914;width:95%;justify-self:center}
+.j-photo img,.j-about img{width:100%;height:auto;display:block}
+.j-lead,.j-columns{border-top:3px double var(--ink);padding:2.1rem 0}
+.j-lead>section{align-self:center}
+.j-lead>section h2{font-size:clamp(2.05rem,3.6vw,3.18rem);line-height:1.07;letter-spacing:-.025em;margin:14px 0}
+.j-actions,.j-line,.j-ledger{display:flex;align-items:center;flex-wrap:wrap;gap:.85rem 1.25rem;justify-content:space-between}
+.j-actions{justify-content:flex-start;margin-top:1.25rem}
+.j-button{background:var(--ink);font-weight:700;font-size:.95rem;color:white;padding:.72em 1.08em;display:inline-block;text-decoration:none;border-radius:3px}
+.j-button span{color:var(--foam);margin-left:.35em}
+.j-button:hover{background:var(--j-green)}
+.j-lead aside{background:transparent;border-top:0;padding:1.35rem 1.55rem 1rem;align-self:start}
+.j-lead aside h2{font-size:1.56rem}
+.j-lead aside p{font-size:.94rem;line-height:1.4;color:var(--dim)}
+.j-figures{display:flex;justify-content:space-around;gap:.6rem;border-block:1px solid #d2caba;margin:.9rem 0;padding:.9rem 0}
+.j-figures div{font-size:.85rem;text-align:center}
+.j-figures strong,.j-ledger b{display:block;font:700 2.12rem/1 Eczar,serif}
+.j-columns{border-top:1px solid var(--ink)}
+.j-line{gap:.6rem}
+.j-columns .j-line,.j-directory .j-line{padding-bottom:.75rem;border-bottom:1px solid var(--j-rule)}
+.j-row{padding:1.25rem 0;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:baseline}
+.j-row+.j-row{border-top:1px solid var(--j-rule)}
+.j-row p{margin-top:.5rem;color:#374e5d;max-width:65ch}
+.j-row h2{font-size:1.7rem}
+.j-by,.j-count{color:var(--dim);font-size:.875rem;text-align:right}
+.j-census{padding:1.25rem 0 .4rem}
+.j-census p{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:1px dotted #9da9a4;padding:.52rem 0;margin:0}
+.j-census strong{font:700 1.4rem Eczar,serif}
+.j-ledger{border-block:3px double var(--ink);justify-content:space-around;padding:1.5rem 0}
+.j-ledger a{color:var(--ink);text-align:center;text-decoration:none}
+.j-ledger b{color:var(--j-green)}
+.j-about{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);padding-top:1rem}
+.j-about figure{padding:9px;background:#fffefa;border:1px solid #cec8b8;box-shadow:0 3px 6px #191b1914}
+.j-about figcaption{margin:.75rem .6rem .45rem;font:italic 1rem/1.45 Lora,Georgia,serif}
+.j-note{border-top:2px solid var(--ink);padding:1.2rem 0 0;margin-top:2rem}
+.j-directory,.j-desk{max-width:880px;margin:auto}
+.j-directory .j-deck{margin:1rem 0}
+.j-directory .j-row{padding:1.7rem 0}
+.j-directory .j-index{margin-top:1.6rem;border-block:2px solid var(--ink)}
+.j-reading{max-width:740px;margin:auto}
+.j-heading{padding:1.7rem 0 .9rem;border-bottom:3px double var(--ink);margin-bottom:1.8rem}
+.j-heading h1{line-height:1.06;margin:.33em 0 .35em}
+.j-heading .j-line{font-size:.94rem;color:var(--dim)}
+.j-copy{background:transparent;border:1px solid var(--j-green);color:var(--j-green);border-radius:3px;padding:7px 12px}
+#copy-status:not(:empty){margin-bottom:1em;color:var(--j-green)}
+#copy-status input{display:block;width:100%}
+.j-text,.j-text .essay-body{font:1.25rem/1.73 Georgia,serif;max-width:100%}
+.j-text p{margin:0 0 1.1em}
+.j-text h2,.j-text h3{margin:1.35em 0 .5em}
+.j-text blockquote,.j-text .essay-body blockquote{margin:1.4rem 0;font:italic 1.36rem/1.55 Lora,Georgia,serif;border:0;padding:.35rem 0;background:transparent}
+.j-ending{text-align:center;font-size:1.6rem;padding:1rem}
+.j-next{border-top:1px solid var(--ink);padding-top:1.4rem}
+.j-desk .essay-editor{margin:1rem 0;max-width:none}
+.j-desk select{flex:1;min-width:0}
+.j-desk textarea{font:1.15rem/1.55 Georgia,serif}
+.j-desk #j-preview{border-top:3px double var(--ink);padding-top:2rem;margin-top:2rem}
+@media(max-width:850px){
+ .j-welcome,.j-columns,.j-lead,.j-about{column-gap:28px}
+ .j-lead aside{padding:1rem}
+ .j-row{display:block}.j-by{text-align:left;margin-top:.75em}.j-by br{display:none}.j-by br+*{margin-left:1em}
+ .j-welcome p,.j-deck,.j-text,.j-text .essay-body{font-size:1.12rem}
+}
+@media(max-width:760px){
+ #nav{display:grid;width:100%;grid-template-columns:repeat(3,1fr);border:none}
+ #nav a{font-size:.9rem;min-height:42px;padding:0 2px}
+ #nav a[aria-current]{background:#203a52}
+ #nav a[aria-current]:after{height:2px;left:24%;right:24%}
+ #subnav{gap:0;justify-content:space-evenly}#subnav a{font-size:.83rem;padding:0 4px}
+ .cover{max-width:none}.cover picture{max-width:100%}
+ .j-columns,.j-lead,.j-about{grid-template-columns:1fr;gap:1.6rem;padding:1.5rem 0}
+ .j-welcome{grid-template-columns:1fr;position:relative;padding-right:0}
+ .j-welcome p{margin-top:1rem}
+ .j-welcome .j-photo{position:absolute;top:0;right:3px;width:22%;max-width:100px;padding:3px}
+ .j-welcome h1{font-size:clamp(1.9rem,7.8vw,2.7rem);max-width:76%}
+ .j-about{padding-top:0;display:flex;flex-direction:column;gap:0}
+ .j-about section,.j-about aside{display:contents}
+ .j-about figure{order:2;margin:.7rem 0 1.45rem}
+ .j-about .j-text{order:3}.j-about .j-note{order:4}
+ .j-figures{justify-content:space-around}
+ .j-ledger{gap:.55rem}.j-ledger a{font-size:.81rem}.j-ledger b{font-size:1.6rem}
+ .j-reading .j-heading{padding-top:1rem}
+ .j-heading .j-line{font-size:.8rem}
+ .j-actions{gap:.8rem}.j-actions small{font-size:.8rem}
+ .j-columns .j-line h2{font-size:1.45rem}.j-more{font-size:.91rem}
+ .j-front .k{font-size:.72rem}
+ .j-desk select{min-width:100%}
+}
+@media(max-width:370px){#subnav a{font-size:.75rem}.j-welcome h1{font-size:1.73rem}}
+.j-dot{display:none}.j-by span:last-child{display:block}
+@media(max-width:850px){.j-dot,.j-by span:last-child{display:inline}}
+@media(max-width:760px){
+ .cover img{aspect-ratio:1600/510}.cover{background:var(--ink)}
+ .j-lead .k{letter-spacing:.057em;text-wrap:balance}
+ .j-welcome p{line-height:1.48}
+}
+html:not(.ready) #nav{display:flex}
+html:not(.ready) #page,html.ready #preview{display:none!important}
+#preview .static-chapter{max-width:850px;margin:2.5rem auto;border-top:3px double var(--ink);padding:2rem 0 0;scroll-margin-top:1.5rem;overflow-wrap:anywhere}
+#preview #about{max-width:1060px}
+#preview .static-chapter>h2{font-size:clamp(1.95rem,4vw,2.9rem)}
+#preview .static-chapter h3{margin-top:1.35rem}
+.static-list>div,.static-toc{display:flex;gap:.2rem 1rem;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:.6rem 0}
+.static-list>div span:last-child{color:var(--dim)}
+.static-list,.static-toc:last-of-type{margin-bottom:1.25rem}
+#preview .j-reading{max-width:740px}
+@media(max-width:760px){html:not(.ready) #nav{display:grid}}
+
+/* File previews can inject an inherited white foreground or a WebKit text
+   fill independently of color. Keep each surface and its foreground paired. */
+@media not (forced-colors: active) {
+ html:root,html:root body,main#content {
+  color-scheme:only light!important;
+  background-color:#faf7ed!important;
+  color:#11243c!important;
+  -webkit-text-fill-color:#11243c!important;
+ }
+ html:root body{--ink:#11243c;--paper:#faf7ed;--aqua:#006e66;--dim:#405260;--blue:#25479e}
+ main#content :is(#preview,#page),main#content :is(#preview,#page) :is(section,div,aside,article,details,summary,table,th,td,caption,h1,h2,h3,h4,h5,h6,p,blockquote,figure,figcaption,ul,ol,li,dd,dt,label,strong,b,em,i,span,time,input,select,textarea,option,small,button:not([data-day])) {
+  color:#11243c!important;
+  -webkit-text-fill-color:#11243c!important;
+ }
+ main#content :is(#preview,#page) :is(.k,.j-more,.j-ledger b,.j-copy) {
+  color:#00665e!important;-webkit-text-fill-color:#00665e!important
+ }
+ main#content :is(#preview,#page) :is(small,.dim,.j-by,.j-by span,.j-count,.edition,figcaption,.intro,.static-list>div span:last-child){
+  color:#405260!important;-webkit-text-fill-color:#405260!important
+ }
+ main#content :is(#preview,#page) a:not(.j-button,.j-more) {
+  color:#25479e!important;-webkit-text-fill-color:#25479e!important
+ }
+ main#content :is(#preview,#page) :is(h2 a:not(.j-more),.j-ledger a:not(.j-more)){
+  color:#11243c!important;-webkit-text-fill-color:#11243c!important
+ }
+ main#content :is(#preview,#page) :is(.fleck){color:#855319!important;-webkit-text-fill-color:#855319!important}
+ main#content :is(#preview,#page) :is(.j-button,.primary,.pills button[aria-pressed=true],.pills button:hover,.dark,.rvLead,.qbanner) {
+  background-color:#11243c!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important
+ }
+ main#content :is(#preview,#page) :is(.j-button,.primary,.dark,.rvLead,.qbanner) :is(h1,h2,h3,h4,div,p,span,b,strong,em,small,.k,a:not(.j-button,.j-more),a.j-more) {
+  color:#fff!important;-webkit-text-fill-color:#fff!important
+ }
+ main#content :is(#preview,#page) :is(.j-button,.primary):hover{background-color:#00665e!important}
+ main#content :is(#preview,#page) :is(.dark,.rvLead,.qbanner) :is(.k,strong,small,a.j-more,.j-more span) {
+  color:#79efdb!important;-webkit-text-fill-color:#79efdb!important
+ }
+ main#content :is(#preview,#page) :is(input,select,textarea){background-color:#fff!important;caret-color:#11243c}
+ main#content :is(input,textarea)::placeholder{color:#526272!important;-webkit-text-fill-color:#526272!important;opacity:1}
+ main#content .month button[data-day]{color:#11243c!important;-webkit-text-fill-color:#11243c!important}
+ main#content .month button[data-day]:disabled{opacity:1;color:#48566b!important;-webkit-text-fill-color:#48566b!important}
+ main#content .month button[data-day][style*="color:white"]{color:#fff!important;-webkit-text-fill-color:#fff!important}
+ html:root header#home,html:root footer,html:root #nav{background-color:#11243c!important}
+ html:root #nav a,html:root .running span,html:root footer,html:root footer *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+ html:root #nav a:is(:hover,[aria-current]){color:#79efdb!important;-webkit-text-fill-color:#79efdb!important}
+ html:root #subnav{background-color:#e4eee7!important}
+ html:root #subnav a{color:#11243c!important;-webkit-text-fill-color:#11243c!important}
+ html:root #subnav a:is(:hover,[aria-current]){color:#00665e!important;-webkit-text-fill-color:#00665e!important}
+ main#content ::selection{background:#93e9da;color:#11243c;-webkit-text-fill-color:#11243c}
+}
+
+/* Keep data colours inside plots and use the paper colour for notes. */
+#page .noteBox,#page .flash,#page .qcompare,#page .qempty{background:transparent;border:0;padding-inline:0}
+#page article:has(.bars,.strip,.bands,.heatrow,.rvBar,.rvScore,.calgrid,.tick),#rvReport{border-color:#d6d0c3;box-shadow:none}
+#page :is(.bars,.strip,.bands,.heatrow,.rvBar,.rvScore,.calgrid,#rvChart,.band){border:0;box-shadow:none}
+#page button.band:is(:focus,:hover){background:#f1eee6}
+#page #rvTopics button[aria-pressed=true]{background:#f1eee6;box-shadow:none;font-weight:700}
+#page .essay-editor{border-top:1px solid #d6d0c3}
+.j-text .j-figure{margin:1.15em auto;white-space:normal}
+.j-figure img{display:block;max-width:100%;height:auto;max-height:80vh;margin:auto;border-radius:3px}
+.j-figure figcaption{margin:.65em auto 0;font:italic 1rem/1.5 Georgia,serif;text-align:center;max-width:62ch}
+#essay-form input[hidden]{display:none}
+#j-add{display:inline-flex;align-items:center;gap:.45rem;font-weight:700}
+#j-tip{display:block;line-height:1.45;margin:.7em 0}
+#j-images:not(:empty){margin-top:1.25rem}
+.j-attachment{display:grid;grid-template-columns:minmax(7rem,25%) minmax(0,1fr);gap:1rem;border-top:1px solid #d6d0c3;padding:1rem 0}
+.j-attachment img{display:block;max-width:100%;max-height:14rem;object-fit:contain;margin:auto}
+.j-attachment label{margin:.65rem 0 0;font-size:.93rem}
+.j-attachment .j-line{flex-wrap:wrap;gap:.4rem}
+.j-attachment .j-line button{font-size:.9rem;padding:.5rem .7rem}
+.j-attachment .j-line button:last-child{margin-left:auto}
+#essay-error:not(:empty){padding:.75rem 0;font-weight:700}
+@media(max-width:560px){
+ .j-attachment{grid-template-columns:minmax(0,1fr);gap:.7rem}
+ .j-attachment img{max-height:11rem}
+ .j-desk .essay-tools button{flex-grow:1;min-height:44px}
+ .j-desk #essay-form .tools button{flex:1 1 auto;min-height:44px}
+ .j-desk #j-ready{width:100%}
+}

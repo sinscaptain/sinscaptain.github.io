@@ -38,6 +38,7 @@ jobs:
           git -C source show HEAD:index.html > public/games/index.html
           grep -Fqi '<title>Uncalculated Risks' public/games/index.html
           grep -Fqi '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">' public/games/index.html
+          python3 journal/build.py public/games/index.html
           echo "publish=true" >> "$GITHUB_OUTPUT"
       - if: steps.reader.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
